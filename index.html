@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!-- saved from url=(0101)file:///C:/Users/grenk/OneDrive/%23%20EGNA%20HEMSiDOR%20%23/Apex%20Legends%20Map%20Rotation/apex.html -->
+<html lang="sv"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apex Rotation</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Segoe UI, Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.logo {
+    text-align: center;
+    color: #ff4655;
+    letter-spacing: 3px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.label {
+    text-align: center;
+    opacity: 0.7;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.current-map {
+    text-align: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.next-map {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 16px;
+    background: #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ff4655;
+    transition: width 1s linear;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.8;
+
+    margin-top: 8px;
+    margin-bottom: 22px;
+}
+
+.schedule-title {
+    text-align: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.schedule {
+    font-family: Consolas, monospace;
+    font-size: 16px;
+}
+
+.schedule-row {
+    display: flex;
+    gap: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.schedule-row span:nth-child(1) {
+    width: 20px;
+}
+
+.schedule-row span:nth-child(2) {
+    width: 50px;
+}
+
+.past {
+    color: #777;
+}
+
+.future {
+    color: #fff;
+}
+
+.current {
+    color: #ff4655;
+    font-weight: bold;
+    background: rgba(255,70,85,0.12);
+}
+
+.legend {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    opacity: .75;
+}
+
+.clock {
+    text-align: center;
+    margin-top: 18px;
+    opacity: .65;
+    font-size: 12px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="logo">APEX LEGENDS</div>
+
+    <div class="label">NUVARANDE KARTA</div>
+    <div class="current-map" id="currentMap">Broken Moon</div>
+
+    <div class="next-map">
+        Nästa karta:
+        <strong id="nextMap">Olympus</strong>
+    </div>
+
+    <div class="countdown" id="countdown">01:08:49</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 23.534%;"></div>
+    </div>
+
+    <div class="progress-text" id="progressText">23% av aktuell rotation</div>
+
+    <h3 class="schedule-title">Dagens schema</h3>
+
+    <div id="schedule" class="schedule">
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>00:00</span>
+                <span>Kings Canyon</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>01:30</span>
+                <span>Broken Moon</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>03:00</span>
+                <span>Olympus</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>04:30</span>
+                <span>Kings Canyon</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>06:00</span>
+                <span>Broken Moon</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>07:30</span>
+                <span>Olympus</span>
+            </div>
+        
+            <div class="schedule-row past">
+                <span>✓</span>
+                <span>09:00</span>
+                <span>Kings Canyon</span>
+            </div>
+        
+            <div class="schedule-row current">
+                <span>▶</span>
+                <span>10:30</span>
+                <span>Broken Moon</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>12:00</span>
+                <span>Olympus</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>13:30</span>
+                <span>Kings Canyon</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>15:00</span>
+                <span>Broken Moon</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>16:30</span>
+                <span>Olympus</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>18:00</span>
+                <span>Kings Canyon</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>19:30</span>
+                <span>Broken Moon</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>21:00</span>
+                <span>Olympus</span>
+            </div>
+        
+            <div class="schedule-row future">
+                <span>○</span>
+                <span>22:30</span>
+                <span>Kings Canyon</span>
+            </div>
+        </div>
+
+    <div class="legend">
+        ✓ Passerad &nbsp;&nbsp;
+        ▶ Aktuell &nbsp;&nbsp;
+        ○ Kommande
+    </div>
+
+    <div id="clock" class="clock">Svensk tid: 10:51:10</div>
+
+</div>
+
+<script>
+
+const maps = [
+    "Broken Moon",
+    "Olympus",
+    "Kings Canyon"
+];
+
+const interval = 90 * 60 * 1000;
+
+// 2026-06-26 00:00 = Broken Moon
+const startTime = new Date("2026-06-26T00:00:00+02:00");
+
+function updateRotation() {
+
+    const now = new Date();
+
+    const elapsed = now - startTime;
+
+    const rotations =
+        Math.floor(elapsed / interval);
+
+    const currentIndex =
+        ((rotations % maps.length) + maps.length)
+        % maps.length;
+
+    const nextIndex =
+        (currentIndex + 1) % maps.length;
+
+    document.getElementById("currentMap").textContent =
+        maps[currentIndex];
+
+    document.getElementById("nextMap").textContent =
+        maps[nextIndex];
+
+    const nextRotationTime =
+        startTime.getTime() +
+        ((rotations + 1) * interval);
+
+    const remaining =
+        nextRotationTime - now.getTime();
+
+    const hours =
+        Math.floor(remaining / 3600000);
+
+    const minutes =
+        Math.floor((remaining % 3600000) / 60000);
+
+    const seconds =
+        Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("countdown").textContent =
+        `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+    const elapsedInRotation =
+        ((elapsed % interval) + interval) % interval;
+
+    const progress =
+        (elapsedInRotation / interval) * 100;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+
+    document.getElementById("progressText").textContent =
+        `${Math.floor(progress)}% av aktuell rotation`;
+
+    document.getElementById("clock").textContent =
+        "Svensk tid: " +
+        now.toLocaleTimeString("sv-SE");
+}
+
+function buildSchedule() {
+
+    const schedule =
+        document.getElementById("schedule");
+
+    const now = new Date();
+
+    const dayStart = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        0, 0, 0, 0
+    );
+
+    const dayEnd = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 0, 0
+    );
+
+    let html = "";
+
+    let rotationNumber =
+        Math.floor(
+            (dayStart - startTime) / interval
+        );
+
+    while (true) {
+
+        const rotationTime =
+            new Date(
+                startTime.getTime() +
+                rotationNumber * interval
+            );
+
+        if (rotationTime >= dayEnd) {
+            break;
+        }
+
+        const nextRotation =
+            new Date(
+                rotationTime.getTime() + interval
+            );
+
+        const map =
+            maps[
+                ((rotationNumber % maps.length)
+                + maps.length)
+                % maps.length
+            ];
+
+        const timeText =
+            rotationTime.toLocaleTimeString(
+                "sv-SE",
+                {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }
+            );
+
+        let icon = "○";
+        let className = "future";
+
+        if (now >= nextRotation) {
+            icon = "✓";
+            className = "past";
+        }
+        else if (
+            now >= rotationTime &&
+            now < nextRotation
+        ) {
+            icon = "▶";
+            className = "current";
+        }
+
+        html += `
+            <div class="schedule-row ${className}">
+                <span>${icon}</span>
+                <span>${timeText}</span>
+                <span>${map}</span>
+            </div>
+        `;
+
+        rotationNumber++;
+    }
+
+    schedule.innerHTML = html;
+}
+
+function updateAll() {
+    updateRotation();
+    buildSchedule();
+}
+
+updateAll();
+setInterval(updateAll, 1000);
+
+</script>
+
+
+</body></html>
